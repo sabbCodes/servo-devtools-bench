@@ -1,0 +1,9 @@
+[build]
+target-dir = "../servo/target"
+rustdocflags = ["--document-private-items"]
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+RUSTC_BOOTSTRAP = "crown,script,script_webcrypto,script_webgpu,script_bindings,style_tests,mozjs,mozjs_sys"
+SERVO_STYLE_THREAD_STACK_SIZE_KB = "8192"
+AARCH64_UNKNOWN_LINUX_GNU_JEMALLOC_SYS_WITH_LG_PAGE = "16"

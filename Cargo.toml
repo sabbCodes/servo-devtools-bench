@@ -1,0 +1,32 @@
+[package]
+name = "servo-devtools-bench"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+dpi = "0.1"
+log = { version = "0.4", features = ["release_max_level_info"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "logging", "std", "tls12"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+servo = { path = "../servo/components/servo", default-features = false, features = [
+    "background_hang_monitor",
+    "bluetooth",
+    "bundled",
+    "default_tooling",
+    "default_web_features",
+    "gamepad",
+    "geolocation",
+    "harfrust",
+    "js_jit",
+    "multiprocess",
+    "testbinding",
+    "webgl",
+    "webgpu",
+    "webxr",
+] }
+servo-allocator = { path = "../servo/components/allocator", features = ["use-jemalloc"] }
+servo-base = { path = "../servo/components/shared/base" }
+surfman = { version = "0.14.0", features = ["sm-x11"] }
+url = "2.5"
